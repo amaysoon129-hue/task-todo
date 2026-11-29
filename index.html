@@ -1,0 +1,328 @@
+<!-- الاسم : ميسون عدنان الغولة الرقم الجامعي: 2301214399 -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة مهامي</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Tahoma, sans-serif;
+        }
+        body {
+            background-color: #12151e;
+            color: #e5e7eb;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+        .container {
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .header h1 {
+            color: #f4b400;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+        .header p {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+        .input-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .input-row input {
+            flex: 1;
+            background-color: #1c202e;
+            border: 1px solid #32384d;
+            border-radius: 10px;
+            padding: 14px 16px;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+        }
+        .input-row input:focus {
+            border-color: #f4b400;
+        }
+        .add-btn {
+            background-color: #f4b400;
+            color: #12151e;
+            border: none;
+            border-radius: 10px;
+            padding: 0 26px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .add-btn:hover {
+            opacity: 0.9;
+        }
+        .controls-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+        .clear-done-btn {
+            background-color: #3b1921;
+            color: #f87171;
+            border: 1px solid #5c2430;
+            border-radius: 8px;
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .filters {
+            display: flex;
+            gap: 8px;
+        }
+        .filter-btn {
+            background-color: #1c202e;
+            color: #cbd5e1;
+            border: 1px solid #32384d;
+            border-radius: 8px;
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background-color: #f4b400;
+            color: #12151e;
+            border-color: #f4b400;
+        }
+        .tasks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 170px;
+        }
+        .empty-box {
+            text-align: center;
+            padding: 45px 15px;
+            color: #6b7280;
+        }
+        .empty-icon {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            line-height: 30px;
+            border: 2px solid #4b5563;
+            border-radius: 6px;
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #6b7280;
+        }
+        .task-item {
+            background-color: #1c202e;
+            border: 1px solid #2d3346;
+            border-radius: 10px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+        .task-left input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #f4b400;
+            cursor: pointer;
+        }
+        .task-text {
+            font-size: 15px;
+            word-break: break-word;
+        }
+        .task-item.done .task-text {
+            text-decoration: line-through;
+            color: #6b7280;
+        }
+        .del-btn {
+            background-color: transparent;
+            color: #f87171;
+            border: 1px solid #4b252e;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .counter {
+            text-align: center;
+            margin-top: 26px;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+        .counter span {
+            color: #f4b400;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>قائمة مهامي</h1>
+            <p>كن منظّمًا ومنتجًا</p>
+        </div>
+
+        <div class="input-row">
+            <input type="text" id="taskInput" placeholder="ما المهمة التي تريد إنجازها؟">
+            <button class="add-btn" id="addBtn">إضافة</button>
+        </div>
+
+        <div class="controls-row">
+            <button class="clear-done-btn" id="clearDoneBtn">حذف المكتملة</button>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="active">النشطة</button>
+                <button class="filter-btn" data-filter="completed">المكتملة</button>
+            </div>
+        </div>
+
+        <div class="tasks-list" id="tasksList"></div>
+
+        <div class="counter">
+            المهام المتبقية: <span id="leftCount">0</span>
+        </div>
+    </div>
+
+    <script>
+        let tasks = [];
+        let filterMode = 'all';
+
+        const taskInput = document.getElementById('taskInput');
+        const addBtn = document.getElementById('addBtn');
+        const clearDoneBtn = document.getElementById('clearDoneBtn');
+        const tasksList = document.getElementById('tasksList');
+        const leftCount = document.getElementById('leftCount');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function addTask() {
+            const text = taskInput.value.trim();
+            if (text === '') return;
+
+            tasks.push({
+                id: Date.now(),
+                title: text,
+                done: false
+            });
+
+            taskInput.value = '';
+            taskInput.focus();
+            render();
+        }
+
+        function toggleTask(id) {
+            for (let i = 0; i < tasks.length; i++) {
+                if (tasks[i].id === id) {
+                    tasks[i].done = !tasks[i].done;
+                    break;
+                }
+            }
+            render();
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(function (item) {
+                return item.id !== id;
+            });
+            render();
+        }
+
+        function clearCompleted() {
+            tasks = tasks.filter(function (item) {
+                return !item.done;
+            });
+            render();
+        }
+
+        function render() {
+            tasksList.innerHTML = '';
+
+            let shownTasks = tasks.filter(function (item) {
+                if (filterMode === 'active') return !item.done;
+                if (filterMode === 'completed') return item.done;
+                return true;
+            });
+
+            if (shownTasks.length === 0) {
+                tasksList.innerHTML = `
+                    <div class="empty-box">
+                        <div class="empty-icon">✓</div>
+                        <div>لا توجد مهام بعد. أضف مهمة من الأعلى!</div>
+                    </div>
+                `;
+            } else {
+                for (let i = 0; i < shownTasks.length; i++) {
+                    const item = shownTasks[i];
+                    const row = document.createElement('div');
+                    row.className = item.done ? 'task-item done' : 'task-item';
+
+                    row.innerHTML = `
+                        <div class="task-left">
+                            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTask(${item.id})">
+                            <span class="task-text">${item.title}</span>
+                        </div>
+                        <button class="del-btn" onclick="deleteTask(${item.id})">حذف</button>
+                    `;
+
+                    tasksList.appendChild(row);
+                }
+            }
+
+            let remaining = 0;
+            for (let i = 0; i < tasks.length; i++) {
+                if (!tasks[i].done) remaining++;
+            }
+            leftCount.textContent = remaining;
+        }
+
+        addBtn.addEventListener('click', addTask);
+
+        taskInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        clearDoneBtn.addEventListener('click', clearCompleted);
+
+        for (let i = 0; i < filterBtns.length; i++) {
+            filterBtns[i].addEventListener('click', function () {
+                for (let j = 0; j < filterBtns.length; j++) {
+                    filterBtns[j].classList.remove('active');
+                }
+                this.classList.add('active');
+                filterMode = this.getAttribute('data-filter');
+                render();
+            });
+        }
+
+        render();
+    </script>
+</body>
+</html>
